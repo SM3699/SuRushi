@@ -19,12 +19,18 @@ const tradeRoutes = require("./routes/TradeRoutes");
 const app = express();
 
 app.use(cookieParser());
-app.use(
-    cors({
-        origin: ["http://localhost:3000", "http://localhost:3001"],
-        credentials: true,
-    })
-);
+
+const allowedOrigins = [
+    "http://localhost:3000",
+    "http://localhost:3001",
+    process.env.FRONTEND_URL
+].filter(Boolean);
+
+app.use(cors({
+    origin: allowedOrigins,
+    credentials:true
+}));
+
 app.use(bodyParser.json());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
