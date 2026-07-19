@@ -1,0 +1,203 @@
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+.textDecoration {
+  text-decoration: none;
+}
+
+.font12 {
+  font-size: 12px;
+}
+
+/* HomePage herosection */
+.signUpbtn {
+  width: 20%;
+  background-color: #387ED1;
+  color: #FFFFFF;
+  height: 44px;
+  border-Radius: 5px;
+  border: none;
+  margin: 0 auto;
+}
+
+.headingTitle {
+  color: #424242;
+}
+
+.nav-link {
+  margin-left: 20px;
+}
+
+/* Footer */
+.footer {
+  background-color: #FBFBFB;
+  width: auto;
+  margin: 50px;
+  border-top: 1px solid #666666;
+}
+
+.black-60 {
+  color: #666666;
+}
+
+.footer-links {
+  text-decoration: none;
+  color: #666666;
+  font-size: 14px;
+  display: flex;
+  margin: 12px 0;
+}
+
+.footer-para {
+  color: #9B9B9B;
+  font-size: 10.5px;
+  /* font-family:"Inter", serif; */
+  font-weight: 400;
+}
+
+.footer-para a {
+  text-decoration: none;
+}
+
+/* About page */
+/* heroSection */
+.heroPinfo {
+  font-size: 16px;
+  font-weight: 400;
+  /* font-family:"Inter", serif; */
+  line-height: 1.7;
+}
+
+/* Support Page */
+/* CreateTicket section Right part*/
+.custom-accordion {
+  border: 1px solid #e5e7eb;
+  border-radius: 0;
+}
+
+.custom-accordion .accordion-button {
+  background: #fff;
+  color: #2b2b2b;
+  font-weight: 500;
+  padding: 15px;
+  box-shadow: none;
+}
+
+.custom-accordion .accordion-button:not(.collapsed) {
+  background: #fff;
+  color: #2b2b2b;
+  box-shadow: none;
+}
+
+.custom-accordion .accordion-button:focus {
+  box-shadow: none;
+}
+
+.custom-accordion .accordion-body {
+  padding: 2rem 3rem;
+}
+
+.faq-list {
+  margin: 0;
+  padding-left: 1.5rem;
+}
+
+.faq-list li {
+  margin-bottom: 0.8rem;
+}
+
+.faq-list li:last-child {
+  margin-bottom: 0;
+}
+
+.faq-list a {
+  color: #387ed1;
+  text-decoration: none;
+  font-size: 1rem;
+}
+
+.faq-list a:hover {
+  color: #1d5eb8;
+}
+
+/* CreateTicket section Right part*/
+.faq-list-number {
+  padding-left: 1.5rem;
+  margin: 0;
+}
+
+.faq-list-number li {
+  padding: 10px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.faq-list-number li:last-child {
+  border-bottom: none;
+}
+
+.faq-list-number li a {
+  text-decoration: none;
+  color: #387ed1;
+  font-size: 18px;
+}
+
+.faq-list-number li a:hover {
+  color: #1d5eb8;
+}
+
+/* Support Page */
+/* Hero section */
+.input-group input {
+    height: 60px;
+    font-size: 1rem;
+    box-shadow: none;
+}
+
+.input-group .input-group-text {
+    background: white;
+    font-size: 1rem;
+    color : #777777
+}
+
+/* Navbar CSS */
+.mobile-menu {
+    background: #fff;
+    width: 100%;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+    animation: slideDown 0.25s ease;
+}
+
+.mobile-link {
+    display: block;
+    text-decoration: none;
+    color: #424242;
+    font-size: 16px;
+    padding: 8px 0;
+}
+
+.mobile-link:hover {
+    color: #387ed1;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

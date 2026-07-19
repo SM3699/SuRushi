@@ -1,0 +1,205 @@
+.order-window {
+    width: 100%;
+    background: #fff;
+    border: 1px solid #e6e6e6;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+    animation: popup .18s ease;
+}
+
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 12px;
+    color: #fff;
+}
+
+.buy-header {
+    background: #0f9d58;
+}
+
+.sell-header {
+    background: #e53935;
+}
+
+.order-header h3 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.order-header small {
+    display: block;
+    margin-top: 2px;
+    font-size: 10px;
+    opacity: .9;
+}
+
+.order-type {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+
+.regular-order {
+    padding: 8px 10px;
+}
+
+
+.market-price {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.market-price span {
+    display: block;
+    font-size: 10px;
+    color: #777;
+}
+
+.market-price h2 {
+    margin: 2px 0 0;
+    font-size: 22px;
+    font-weight: 600;
+    color: #222;
+}
+
+
+.inputs {
+    display: flex;
+    gap: 8px;
+}
+
+.inputs fieldset {
+    flex: 1;
+    border: 1px solid #d8d8d8;
+    border-radius: 7px;
+    padding: 2px 8px 5px;
+    transition: .2s;
+}
+
+.inputs fieldset:hover {
+    border-color: #4184f3;
+}
+
+.inputs fieldset:focus-within {
+    border-color: #4184f3;
+    box-shadow: 0 0 0 2px rgba(65,132,243,.10);
+}
+
+.inputs legend {
+    padding: 0 4px;
+    font-size: 9px;
+    color: #666;
+}
+
+.inputs input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 15px;
+    font-weight: 600;
+    color: #222;
+    padding: 2px 0;
+}
+
+.inputs input::-webkit-inner-spin-button,
+.inputs input::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+}
+
+.order-summary {
+    margin-top: 10px;
+    padding: 8px 10px;
+    background: #f8f9fb;
+    border-radius: 6px;
+}
+
+.order-summary div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.order-summary span {
+    font-size: 11px;
+    color: #666;
+}
+
+.order-summary strong {
+    font-size: 14px;
+    font-weight: 600;
+    color: #222;
+}
+
+.buttons {
+    display: flex;
+    gap: 4px;
+    padding: 8px 10px;
+    border-top: 1px solid #ececec;
+    background: #fafafa;
+}
+
+.btn {
+    flex: 1;
+    height: 34px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    transition: .2s ease;
+}
+
+.btn-blue {
+    background: #4184f3;
+    color: white;
+}
+
+.btn-blue:hover {
+    background: #2f6fe4;
+}
+
+.btn-red {
+    background: #e53935;
+    color: white;
+}
+
+.btn-red:hover {
+    background: #cf2f2b;
+}
+
+.btn-grey {
+    background: #eceff3;
+    color: #555;
+}
+
+.btn-grey:hover {
+    background: #dfe4ea;
+}
+
+.error-msg {
+    margin-top: 8px;
+    text-align: center;
+    color: #e53935;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+@keyframes popup {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
