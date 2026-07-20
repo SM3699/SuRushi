@@ -8,6 +8,7 @@ import { fetchOrders } from "../slices/OrdersSlice";
 import { fetchHoldings } from "../slices/HoldingsSlice";
 import { fetchFunds } from "../slices/FundsSlice";
 import { fetchTrades } from "../slices/TradeSlice";
+import API_URL from "../config/api";
 
 const OrderWindow = ({ stock, closeWindow }) => {
     const dispatch = useDispatch();
@@ -22,8 +23,8 @@ const OrderWindow = ({ stock, closeWindow }) => {
 
             const url =
                 stock.mode === "BUY"
-                    ? "http://localhost:8080/api/positions/buyStock"
-                    : "http://localhost:8080/api/positions/sellStock";
+                    ? `${API_URL}/api/positions/buyStock`
+                    : `${API_URL}/api/positions/sellStock`;
 
             const response = await axios.post(url, {
                 product: "CNC",

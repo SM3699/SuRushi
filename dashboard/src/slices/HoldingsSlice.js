@@ -1,8 +1,9 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
+import API_URL from "../config/api";
 
 export const fetchHoldings = createAsyncThunk("holdings/fetchHoldings", async () => {
-    const res = await axios.get("http://localhost:8080/api/holdings/allHoldings", { withCredentials: true });
+    const res = await axios.get('${API_URL}/api/holdings/allHoldings', { withCredentials: true });
     return res.data;
 }
 );

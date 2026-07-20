@@ -1,8 +1,9 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
+import API_URL from "../config/api";
 
 export const fetchDashboard = createAsyncThunk("dashboard/fetchDashboard", async () => {
-    const res = await axios.get("http://localhost:8080/api/dashboard/summary", { withCredentials: true });
+    const res = await axios.get(`${API_URL}/api/dashboard/summary`, { withCredentials: true });
     return res.data;
 }
 );

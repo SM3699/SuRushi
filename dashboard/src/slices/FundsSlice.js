@@ -1,8 +1,9 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
+import API_URL from "../config/api";
 
 export const fetchFunds = createAsyncThunk("funds/fetchFunds", async () => {
-    const res = await axios.get("http://localhost:8080/api/funds", { withCredentials: true });
+    const res = await axios.get(`${API_URL}/api/funds`, { withCredentials: true });
     return res.data;
 }
 );

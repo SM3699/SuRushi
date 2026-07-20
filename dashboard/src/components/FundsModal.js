@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import axios from "axios";
+import API_URL from "../config/api";
 
 const FundsModal = ({ title, api, closeModal, onSuccess, }) => {
     const [amount, setAmount] = useState("");
@@ -16,7 +17,7 @@ const FundsModal = ({ title, api, closeModal, onSuccess, }) => {
 
         try {
             setLoading(true);
-            const res = await axios.post(`http://localhost:8080/api/funds/${api}`, { amount: Number(amount), }, { withCredentials: true, });
+            const res = await axios.post(`${API_URL}/api/funds/${api}`, { amount: Number(amount), }, { withCredentials: true, });
             alert(res.data.message);
             onSuccess();
             closeModal();

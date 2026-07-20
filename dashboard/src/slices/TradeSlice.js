@@ -1,8 +1,9 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
+import API_URL from "../config/api";
 
 export const fetchTrades = createAsyncThunk("trades/fetchTrades", async () => {
-    const res = await axios.get("http://localhost:8080/api/trades/allTrades", { withCredentials: true });
+    const res = await axios.get(`${API_URL}/api/trades/allTrades`, { withCredentials: true });
     return res.data;
 }
 );

@@ -1,10 +1,11 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
+import API_URL from "../config/api";
 
 export const fetchPositions = createAsyncThunk(
     "positions/fetchPositions",
     async () => {
-        const res = await axios.get("http://localhost:8080/api/positions/allPositions", { withCredentials: true, });
+        const res = await axios.get(`${API_URL}/api/positions/allPositions`, { withCredentials: true, });
         return res.data;
     }
 );
