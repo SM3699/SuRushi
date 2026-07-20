@@ -31,7 +31,11 @@ module.exports.userVerification = (req, res) => {
 
     return res.json({
       status: true,
-      user: user.username
+      user: {
+        id: user._id,
+        username: user.username,
+        email: user.email,
+      }
     });
   });
 };

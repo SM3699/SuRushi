@@ -303,95 +303,121 @@ hr {
 }
 
 /* PROFILE */
-.profile {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  margin-left: 20px;
-  cursor: pointer;
-  white-space: nowrap;
+.profile-area{
+    margin-left:auto;
+    position:relative;
 }
 
-.profile .avatar {
-  width: 36px;
-  height: 36px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  background: rgb(252, 229, 252);
-  color: rgb(221, 139, 221);
-  font-size: 0.8rem;
-  font-weight: 600;
-  flex-shrink: 0;
+.profile{
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    cursor:pointer;
+
+    padding:8px 14px;
+
+    border-radius:8px;
+
+    transition:.25s;
 }
 
-.profile .username {
-  padding-top: 10px;
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: #444;
+.profile:hover{
+
+    background:#f5f5f5;
+
 }
 
-/* Hover */
+.avatar{
 
-.profile:hover .username {
-  color: #4184f3;
+    width:36px;
+    height:36px;
+
+    border-radius:50%;
+
+    background:#4184f3;
+
+    color:white;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-weight:700;
+
+    font-size:15px;
+
 }
 
-/* Tabs */
+.profile-name{
 
-@media (max-width: 992px) {
+    font-size:14px;
 
-  .profile {
-    margin-left: auto;
-    gap: 8px;
-  }
+    font-weight:600;
 
-  .profile .avatar {
-    width: 34px;
-    height: 34px;
-  }
-
-  .profile .username {
-    padding-top: 10px;
-    font-size: 0.85rem;
-  }
 }
 
-@media (max-width: 768px) {
+.profile-dropdown{
 
-  .profile {
-    margin-left: auto;
-    gap: 6px;
-  }
+    position:absolute;
 
-  .profile .avatar {
-    width: 30px;
-    height: 30px;
-    font-size: 0.7rem;
-  }
+    right:0;
 
-  .profile .username {
-    font-size: 0.8rem;
-  }
+    top:58px;
+
+    width:240px;
+
+    background:white;
+
+    border-radius:10px;
+
+    box-shadow:0 6px 18px rgba(0,0,0,.15);
+
+    border:1px solid #eee;
+
+    overflow:hidden;
+
+    z-index:1000;
+
 }
 
-@media (max-width: 480px) {
+.profile-dropdown h4{
 
-  .profile {
-    margin-left: auto;
-  }
+    margin:16px;
 
-  .profile .avatar {
-    width: 30px;
-    height: 30px;
-  }
+    margin-bottom:3px;
 
-  .profile .username {
-    display: none;
-  }
+}
+
+.profile-dropdown p{
+
+    margin:0 16px 14px;
+
+    color:#666;
+
+    font-size:13px;
+
+}
+
+.profile-dropdown button{
+   width:100%;
+    padding:10px 14px;
+    border:none;
+    background:white;
+    text-align:left;
+    cursor:pointer;
+    transition:.2s;
+    font-size:14px;
+}
+
+.profile-dropdown button:hover{
+    background:#f5f5f5;
+}
+
+.logout-btn{
+    color:#f44336;
+    font-weight:600
 }
 
 /* Position Order Table */
