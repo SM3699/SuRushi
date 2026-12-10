@@ -1,41 +1,37 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import axios from "axios";
-import API_URL from "../config/api";
+import apiClient from "../api/client";
 
-export const fetchDashboard = createAsyncThunk("dashboard/fetchDashboard", async () => {
-    const res = await axios.get(`${API_URL}/api/dashboard/summary`, { withCredentials: true });
+export const fetchDashboard = createAsyncThunk(
+  "dashboard/fetchDashboard",
+  async () => {
+    const res = await apiClient.get("/dashboard/summary");
     return res.data;
-}
+  }
 );
 
 const dashboardSlice = createSlice({
-
-    name: "dashboard",
-    initialState: {
-        summary: null,
-        loading: false,
-    },
-
-    reducers: {},
-
-    extraReducers: (builder) => {
-
-        builder
-
-            .addCase(fetchDashboard.pending, (state) => {
-                state.loading = true;
-            })
-
-            .addCase(fetchDashboard.fulfilled, (state, action) => {
-                state.loading = false;
-                state.summary = action.payload;
-            })
-
-            .addCase(fetchDashboard.rejected, (state) => {
-                state.loading = false;
-            });
-    },
-
+  name: "dashboard",
+  initialState: {
+    summary: null,
+    loading: false,
+    error: null,
+  },
+  reducers: {},
+  extraReducers: (builder) => {
+    builder
+      .addCase(fetchDashboard.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(fetchDashboard.fulfilled, (state, action) => {
+        state.loading = false;
+        state.summary = action.payload;
+      })
+      .addCase(fetchDashboard.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.error?.message || "Failed to load dashboard summary";
+      });
+  },
 });
 
 export default dashboardSlice.reducer;

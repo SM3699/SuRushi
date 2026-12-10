@@ -1,11 +1,7 @@
-import axios from "axios";
-import API_URL from "../config/api";
+import apiClient from "./client";
 
-const API = axios.create({
-    baseURL: `${API_URL}/api`,
-    withCredentials: true,
-});
+export const verifyUser = () => apiClient.get("/auth/verify");
 
-export const verifyUser = () => {
-    return API.get("/auth/verify");
-};
+export const demoLogin = () => apiClient.post("/auth/demo", {});
+
+export const logoutUser = () => apiClient.post("/auth/logout", {});

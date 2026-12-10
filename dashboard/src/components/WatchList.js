@@ -1,142 +1,171 @@
-import React, { useState, useContext, useMemo } from "react";
-import { watchlist } from "../data/data";
+import React, { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import Tooltip from "@mui/material/Tooltip";
 import Grow from "@mui/material/Grow";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import BarChartOutlinedIcon from "@mui/icons-material/BarChartOutlined";
-import MoreHorizIcon from "@mui/icons-material/MoreHoriz";
+import RefreshIcon from "@mui/icons-material/Refresh";
 import OrderWindow from "./OrderWindow";
-import { DoughnutChart } from "./DoughnutChart";
-
-const labels = watchlist.map((subArray) => subArray["name"]);
+import StockAnalyticsModal from "./StockAnalyticsModal";
+import { fetchMarketQuotes } from "../slices/MarketSlice";
 
 const WatchList = () => {
-    const [selectedStock, setSelectedStock] = useState(null);
-    const [search, setSearch] = useState("");
+  const dispatch = useDispatch();
+  const { watchlist, loading, updatedAt } = useSelector((state) => state.market);
 
-    const filteredWatchlist =
-        search.trim() === "" ? watchlist.slice(0, 25)
-            : watchlist.filter(
-                (stock) =>
-                    stock.name.toLowerCase().includes(search.toLowerCase()) ||
-                    stock.symbol?.toLowerCase().includes(search.toLowerCase())
-            );
+  const [selectedStock, setSelectedStock] = useState(null);
+  const [analyticsStock, setAnalyticsStock] = useState(null);
+  const [search, setSearch] = useState("");
 
-    const labels = filteredWatchlist.map((stock) => stock.name);
+  const filteredWatchlist =
+    search.trim() === ""
+      ? watchlist.slice(0, 25)
+      : watchlist.filter(
+          (stock) =>
+            stock.name.toLowerCase().includes(search.toLowerCase()) ||
+            stock.symbol?.toLowerCase().includes(search.toLowerCase())
+        );
 
-    const data = {
-        labels,
-        datasets: [
-            {
-                label: 'Price',
-                data: filteredWatchlist.map((stock) => stock.price),
-                backgroundColor: [
-                    'rgba(255, 99, 132, 0.5)',
-                    'rgba(54, 162, 235, 0.5)',
-                    'rgba(255, 206, 86, 0.5)',
-                    'rgba(75, 192, 192, 0.5)',
-                    'rgba(153, 102, 255, 0.5)',
-                    'rgba(255, 159, 64, 0.5)',
-                ],
-                borderColor: [
-                    'rgba(255, 99, 132, 1)',
-                    'rgba(54, 162, 235, 1)',
-                    'rgba(255, 206, 86, 1)',
-                    'rgba(75, 192, 192, 1)',
-                    'rgba(153, 102, 255, 1)',
-                    'rgba(255, 159, 64, 1)',
-                ],
-                borderWidth: 1,
-            },
-        ],
-    };
-
-    return (
-        <div className="watchlist-container">
-            <div className="search-container">
-                <input
-                    type="text"
-                    name="search"
-                    id="search"
-                    placeholder="Search eg:infy,bse"
-                    className="search"
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                />
-                <span className="counts"> {filteredWatchlist.length} / {watchlist.length}</span>
-            </div>
-            <ul className="list">
-                {filteredWatchlist.map((stock, index) => {
-                    return (
-                        <WatchListItem stock={stock} key={index} selectedStock={selectedStock} setSelectedStock={setSelectedStock} />
-                    )
-                })}
-            </ul>
-            <DoughnutChart data={data} />
+  return (
+    <aside className="watchlist-container" aria-label="Stock Watchlist">
+      <div className="search-container">
+        <div className="search-input-wrap">
+          <input
+            type="text"
+            name="search"
+            id="watchlist-search"
+            aria-label="Search NSE stocks"
+            placeholder="Search NSE (eg: RELIANCE, TCS, INFY)"
+            className="search"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+          <span className="counts">
+            {filteredWatchlist.length} / {watchlist.length}
+          </span>
         </div>
-    );
+
+        <div className="watchlist-meta">
+          <span>
+            {updatedAt
+              ? `Updated ${new Date(updatedAt).toLocaleTimeString([], {
+                  hour: "2-digit",
+                  minute: "2-digit",
+                })}`
+              : "Delayed quotes"}
+          </span>
+          <button
+            type="button"
+            className="refresh-quotes-btn"
+            disabled={loading}
+            onClick={() => dispatch(fetchMarketQuotes(true))}
+            aria-label="Refresh stock prices"
+          >
+            <RefreshIcon style={{ fontSize: "15px" }} />
+            {loading ? "Refreshing..." : "Refresh"}
+          </button>
+        </div>
+      </div>
+
+      <ul className="list">
+        {filteredWatchlist.length === 0 ? (
+          <li className="text-center text-muted py-4">
+            No matching instruments for &ldquo;{search}&rdquo;
+          </li>
+        ) : (
+          filteredWatchlist.map((stock) => (
+            <WatchListItem
+              stock={stock}
+              key={stock.symbol || stock.name}
+              onSelectOrder={setSelectedStock}
+              onSelectAnalytics={setAnalyticsStock}
+            />
+          ))
+        )}
+      </ul>
+
+      {selectedStock && (
+        <OrderWindow
+          stock={selectedStock}
+          closeWindow={() => setSelectedStock(null)}
+        />
+      )}
+
+      {analyticsStock && (
+        <StockAnalyticsModal
+          stock={analyticsStock}
+          onClose={() => setAnalyticsStock(null)}
+          onTrade={(tradeStock) => {
+            setAnalyticsStock(null);
+            setSelectedStock(tradeStock);
+          }}
+        />
+      )}
+    </aside>
+  );
 };
 
 export default WatchList;
 
-const WatchListItem = ({ stock, selectedStock, setSelectedStock, }) => {
+const WatchListItem = ({ stock, onSelectOrder, onSelectAnalytics }) => {
+  return (
+    <li>
+      <div className="item">
+        <div>
+          <p className={stock.isDown ? "down" : "up"}>{stock.symbol}</p>
+          <small className="stock-subname">{stock.name}</small>
+        </div>
+        <div className="itemInfo">
+          <span className="percent">{stock.percent}</span>
+          <span>
+            {stock.isDown ? (
+              <KeyboardArrowDownIcon className="down" />
+            ) : (
+              <KeyboardArrowUpIcon className="up" />
+            )}
+          </span>
+          <span className="price">
+            ₹{Number(stock.price).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+          </span>
+        </div>
+      </div>
 
-    return (
-        <li className={selectedStock?.name === stock.name ? "expanded" : ""}>
-            <div className="item">
-                <p className={stock.isDown ? "down" : "up"}>{stock.name}</p>
-                <div className="itemInfo">
-                    <span className="percent">{stock.percent}</span>
-                    <span style={{ margin: "0 5px" }}>{stock.isDown ? (<KeyboardArrowDownIcon className="down" />) : (<KeyboardArrowUpIcon className="up" />)}</span>
-                    <span className="price">{stock.price}</span>
-                </div>
-            </div>
-            {(<WatchListActions stock={stock} setSelectedStock={setSelectedStock} popupOpen={selectedStock?.name === stock.name} />)}
+      <span className="actions">
+        <span>
+          <Tooltip title="Buy" placement="top" arrow TransitionComponent={Grow}>
+            <button
+              type="button"
+              className="buy"
+              aria-label={`Buy ${stock.symbol}`}
+              onClick={() => onSelectOrder({ ...stock, mode: "BUY" })}
+            >
+              Buy
+            </button>
+          </Tooltip>
 
-            {selectedStock?.name === stock.name && (<OrderWindow stock={selectedStock} closeWindow={() => setSelectedStock(null)} />)}
-        </li>
-    )
-}
+          <Tooltip title="Sell" placement="top" arrow TransitionComponent={Grow}>
+            <button
+              type="button"
+              className="sell"
+              aria-label={`Sell ${stock.symbol}`}
+              onClick={() => onSelectOrder({ ...stock, mode: "SELL" })}
+            >
+              Sell
+            </button>
+          </Tooltip>
 
-const WatchListActions = ({ stock, setSelectedStock, popupOpen }) => {
-
-
-    const handleBuyClick = () => {
-        setSelectedStock({
-            ...stock,
-            mode: "BUY",
-        });
-    }
-
-    const handleSellClick = () => {
-        setSelectedStock({
-            ...stock,
-            mode: "SELL",
-        });
-    };
-
-    return (
-        <span className={`actions ${popupOpen ? "hide-actions" : ""}`}>
-            <span>
-                <Tooltip title="Buy (B)" placement="top" arrow TransitionComponent={Grow}>
-                    <button className="buy" onClick={handleBuyClick}>
-                        Buy
-                    </button>
-                </Tooltip>
-
-                <Tooltip title="Sell (S)" placement="top" arrow TransitionComponent={Grow}>
-                    <button className="sell" onClick={handleSellClick}>
-                        Sell
-                    </button>
-                </Tooltip>
-                <Tooltip title="Analytics (A)" placement="top" arrow TransitionComponent={Grow}>
-                    <button><BarChartOutlinedIcon className="icon" /> </button>
-                </Tooltip>
-                <Tooltip title="More" placement="top" arrow TransitionComponent={Grow}>
-                    <button><MoreHorizIcon className="icon" /> </button>
-                </Tooltip>
-            </span>
+          <Tooltip title="Price Chart & Analytics" placement="top" arrow TransitionComponent={Grow}>
+            <button
+              type="button"
+              aria-label={`View ${stock.symbol} analytics`}
+              onClick={() => onSelectAnalytics(stock)}
+            >
+              <BarChartOutlinedIcon className="icon" />
+            </button>
+          </Tooltip>
         </span>
-    )
-}
+      </span>
+    </li>
+  );
+};

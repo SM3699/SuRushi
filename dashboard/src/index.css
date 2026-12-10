@@ -1567,3 +1567,380 @@ hr {
 .sell-btn:hover {
   background: #e64a19;
 }
+
+/* ==========================================================================
+   Stage 2/3 Enhancements: Banner, Auth Gate, Modals, Responsive Layout, Toasts
+   ========================================================================== */
+
+.simulation-banner {
+  background: #fff7ed;
+  border-bottom: 1px solid #fed7aa;
+  color: #9a3412;
+  padding: 6px 18px;
+  font-size: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.feed-badge {
+  background: #ffedd5;
+  border: 1px solid #fdba74;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-weight: 600;
+  font-size: 11px;
+}
+
+.auth-gate-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f7f9fc;
+  padding: 20px;
+}
+
+.auth-gate-card {
+  width: 100%;
+  max-width: 440px;
+  background: #fff;
+  border: 1px solid #ececec;
+  border-radius: 14px;
+  padding: 32px;
+  text-align: center;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+}
+
+.auth-gate-card p {
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 22px;
+}
+
+.auth-gate-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.menu-right-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.profile-trigger {
+  background: transparent;
+  border: none;
+}
+
+.mobile-nav-toggle {
+  display: none;
+  background: transparent;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 6px 8px;
+  cursor: pointer;
+  color: #333;
+}
+
+.mobile-nav-drawer {
+  display: none;
+}
+
+.search-input-wrap {
+  position: relative;
+}
+
+.watchlist-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+  font-size: 11px;
+  color: #777;
+}
+
+.refresh-quotes-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #334155;
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.refresh-quotes-btn:hover {
+  background: #eef2ff;
+  border-color: #4184f3;
+}
+
+.stock-subname {
+  display: block;
+  font-size: 11px;
+  color: #888;
+  max-width: 175px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.summary-bottom-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 22px;
+}
+
+.allocation-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.allocation-chart-wrap {
+  max-width: 280px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.holdings-summary-row,
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.tools-grid {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.funds-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.table-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.toolbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.filter-pills {
+  display: flex;
+  gap: 6px;
+}
+
+.filter-pill {
+  border: 1px solid #dbe2ea;
+  background: #fff;
+  color: #555;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filter-pill.active {
+  background: #4184f3;
+  border-color: #4184f3;
+  color: #fff;
+}
+
+.toolbar-search {
+  border: 1px solid #dbe2ea;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 13px;
+  outline: none;
+}
+
+.toolbar-search:focus {
+  border-color: #4184f3;
+}
+
+/* Analytics Modal */
+.analytics-modal {
+  width: calc(100% - 32px);
+  max-width: 560px;
+  background: #fff;
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.22);
+}
+
+.analytics-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 14px;
+}
+
+.analytics-header h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.analytics-range-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.range-pill {
+  border: 1px solid #dbe2ea;
+  background: #f8fafc;
+  color: #444;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.range-pill.active {
+  background: #4184f3;
+  border-color: #4184f3;
+  color: #fff;
+}
+
+.analytics-chart-box {
+  height: 240px;
+  margin-bottom: 16px;
+}
+
+.analytics-footer {
+  display: flex;
+  gap: 10px;
+}
+
+.analytics-footer .btn {
+  flex: 1;
+  min-width: 0;
+  height: 38px;
+}
+
+/* Toast Stack */
+.toast-stack {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 10000;
+  max-width: 360px;
+}
+
+.toast-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+}
+
+.toast-success {
+  background: #0f9d58;
+}
+
+.toast-error {
+  background: #dc2626;
+}
+
+.toast-close {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+@media (max-width: 992px) {
+  .topbar-container {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .menu-container {
+    width: 100%;
+    flex-basis: auto;
+    position: relative;
+  }
+
+  .menus {
+    display: none;
+  }
+
+  .mobile-nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mobile-nav-drawer {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border-top: 1px solid #ececec;
+    border-bottom: 1px solid #ececec;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+    z-index: 998;
+  }
+
+  .mobile-nav-item {
+    padding: 12px 20px;
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    border-bottom: 1px solid #f5f5f5;
+  }
+
+  .mobile-nav-item.active {
+    color: #f56834;
+    background: #fff7f4;
+  }
+
+  .dashboard-container {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .summary-bottom-grid,
+  .holdings-summary-row,
+  .tools-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,18 +1,24 @@
 .order-window {
     width: 100%;
+    max-width: 420px;
     background: #fff;
     border: 1px solid #e6e6e6;
-    border-radius: 8px;
+    border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.22);
     animation: popup .18s ease;
+}
+
+.order-modal-card {
+    width: calc(100% - 32px);
+    max-width: 420px;
 }
 
 .order-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 7px 12px;
+    padding: 12px 16px;
     color: #fff;
 }
 
@@ -26,59 +32,59 @@
 
 .order-header h3 {
     margin: 0;
-    font-size: 14px;
-    font-weight: 600;
-    line-height: 1;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.2;
 }
 
 .order-header small {
     display: block;
-    margin-top: 2px;
-    font-size: 10px;
-    opacity: .9;
+    margin-top: 3px;
+    font-size: 11px;
+    opacity: .92;
 }
 
 .order-type {
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 700;
     letter-spacing: 1px;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 4px 10px;
+    border-radius: 999px;
 }
-
 
 .regular-order {
-    padding: 8px 10px;
+    padding: 14px 16px;
 }
-
 
 .market-price {
     text-align: center;
-    margin-bottom: 10px;
+    margin-bottom: 14px;
 }
 
 .market-price span {
     display: block;
-    font-size: 10px;
-    color: #777;
+    font-size: 11px;
+    color: #666;
 }
 
 .market-price h2 {
-    margin: 2px 0 0;
-    font-size: 22px;
-    font-weight: 600;
+    margin: 4px 0 0;
+    font-size: 24px;
+    font-weight: 700;
     color: #222;
 }
 
-
 .inputs {
     display: flex;
-    gap: 8px;
+    gap: 10px;
 }
 
 .inputs fieldset {
     flex: 1;
     border: 1px solid #d8d8d8;
     border-radius: 7px;
-    padding: 2px 8px 5px;
+    padding: 4px 10px 6px;
     transition: .2s;
 }
 
@@ -88,12 +94,15 @@
 
 .inputs fieldset:focus-within {
     border-color: #4184f3;
-    box-shadow: 0 0 0 2px rgba(65,132,243,.10);
+    box-shadow: 0 0 0 2px rgba(65, 132, 243, .12);
 }
 
 .inputs legend {
+    float: none;
+    width: auto;
     padding: 0 4px;
-    font-size: 9px;
+    margin-bottom: 0;
+    font-size: 11px;
     color: #666;
 }
 
@@ -102,10 +111,15 @@
     border: none;
     outline: none;
     background: transparent;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 600;
     color: #222;
     padding: 2px 0;
+}
+
+.inputs input[readonly] {
+    color: #555;
+    cursor: default;
 }
 
 .inputs input::-webkit-inner-spin-button,
@@ -114,11 +128,33 @@
     margin: 0;
 }
 
-.order-summary {
+.qty-chips {
+    display: flex;
+    gap: 8px;
     margin-top: 10px;
-    padding: 8px 10px;
+}
+
+.qty-chip {
+    border: 1px solid #dce3ed;
+    background: #f8faff;
+    color: #3b5998;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.qty-chip:hover {
+    background: #e8f0fe;
+    border-color: #4184f3;
+}
+
+.order-summary {
+    margin-top: 12px;
+    padding: 10px 12px;
     background: #f8f9fb;
-    border-radius: 6px;
+    border-radius: 8px;
 }
 
 .order-summary div {
@@ -128,78 +164,71 @@
 }
 
 .order-summary span {
-    font-size: 11px;
+    font-size: 12px;
     color: #666;
 }
 
 .order-summary strong {
-    font-size: 14px;
-    font-weight: 600;
+    font-size: 15px;
+    font-weight: 700;
     color: #222;
 }
 
 .buttons {
     display: flex;
-    gap: 4px;
-    padding: 8px 10px;
+    gap: 8px;
+    padding: 12px 16px;
     border-top: 1px solid #ececec;
     background: #fafafa;
 }
 
-.btn {
+.buttons .btn {
     flex: 1;
-    height: 34px;
+    min-width: 0;
+    height: 40px;
     border: none;
-    border-radius: 4px;
+    border-radius: 6px;
     cursor: pointer;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 600;
     transition: .2s ease;
 }
 
-.btn-blue {
-    background: #4184f3;
-    color: white;
-}
-
-.btn-blue:hover {
-    background: #2f6fe4;
-}
-
 .btn-red {
-    background: #e53935;
-    color: white;
+    background: #e53935 !important;
+    color: white !important;
 }
 
 .btn-red:hover {
-    background: #cf2f2b;
+    background: #cf2f2b !important;
 }
 
 .btn-grey {
-    background: #eceff3;
-    color: #555;
+    background: #eceff3 !important;
+    color: #444 !important;
 }
 
 .btn-grey:hover {
-    background: #dfe4ea;
+    background: #dfe4ea !important;
 }
 
 .error-msg {
-    margin-top: 8px;
+    margin-top: 10px;
+    margin-bottom: 0;
     text-align: center;
-    color: #e53935;
-    font-size: 11px;
+    color: #dc2626;
+    font-size: 12px;
     font-weight: 500;
 }
 
 @keyframes popup {
     from {
         opacity: 0;
-        transform: translateY(6px);
+        transform: translateY(8px) scale(0.98);
     }
 
     to {
         opacity: 1;
-        transform: translateY(0);
+        transform: translateY(0) scale(1);
     }
 }

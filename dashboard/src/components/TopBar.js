@@ -1,67 +1,40 @@
 import React from "react";
+import { useSelector } from "react-redux";
 import Menu from "./Menu";
 
-const TopBar = () => {
+const DEFAULT_INDICES = [
+  { name: "NIFTY 50", price: 25719.45, percent: "-0.94%", isDown: true },
+  { name: "SENSEX", price: 83968.29, percent: "-0.64%", isDown: true },
+  { name: "BANKNIFTY", price: 63869.55, percent: "-0.66%", isDown: true },
+  { name: "NIFTY IT", price: 34495.1, percent: "-1.85%", isDown: true },
+  { name: "NIFTY AUTO", price: 28235.9, percent: "-0.08%", isDown: true },
+];
+
+const TopBar = ({ user }) => {
+  const storeIndices = useSelector((state) => state.market.indices);
+  const indices = storeIndices && storeIndices.length > 0 ? storeIndices : DEFAULT_INDICES;
+
   return (
-    <div className="topbar-container">
-      <div className="indices-container">
-
+    <header className="topbar-container">
+      <div className="indices-container" aria-label="Market Indices">
         <div className="indices-scroll">
-
-          <div className="index-card">
-            <p className="index-name">NIFTY 50</p>
-            <h4 className="index-value">24,098.75</h4>
-            <span className="loss">-0.02%</span>
-          </div>
-
-          <div className="index-card">
-            <p className="index-name">SENSEX</p>
-            <h4 className="index-value">77,186.87</h4>
-            <span className="profit">+0.15%</span>
-          </div>
-
-          <div className="index-card">
-            <p className="index-name">BANKNIFTY</p>
-            <h4 className="index-value">52,986.25</h4>
-            <span className="profit">+0.42%</span>
-          </div>
-
-          <div className="index-card">
-            <p className="index-name">FINNIFTY</p>
-            <h4 className="index-value">24,421.15</h4>
-            <span className="loss">-0.18%</span>
-          </div>
-
-          <div className="index-card">
-            <p className="index-name">MIDCAPNIFTY</p>
-            <h4 className="index-value">13,725.55</h4>
-            <span className="profit">+0.61%</span>
-          </div>
-
-          <div className="index-card">
-            <p className="index-name">NIFTYNEXT50</p>
-            <h4 className="index-value">68,985.30</h4>
-            <span className="profit">+0.32%</span>
-          </div>
-
-          <div className="index-card">
-            <p className="index-name">NIFTYIT</p>
-            <h4 className="index-value">37,422.15</h4>
-            <span className="loss">-0.51%</span>
-          </div>
-
-          <div className="index-card">
-            <p className="index-name">AUTO</p>
-            <h4 className="index-value">22,184.80</h4>
-            <span className="profit">+0.26%</span>
-          </div>
-
+          {indices.map((idx) => (
+            <div className="index-card" key={idx.name}>
+              <p className="index-name">{idx.name}</p>
+              <h4 className="index-value">
+                {Number(idx.price).toLocaleString("en-IN", {
+                  minimumFractionDigits: 2,
+                  maximumFractionDigits: 2,
+                })}
+              </h4>
+              <span className={idx.isDown ? "loss" : "profit"}>{idx.percent}</span>
+            </div>
+          ))}
         </div>
-
       </div>
 
-      <Menu />
-    </div>
+      <Menu user={user} />
+    </header>
   );
 };
 

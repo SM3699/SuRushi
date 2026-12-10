@@ -1,60 +1,69 @@
 import React, { useState } from "react";
-import axios from "axios";
-import API_URL from "../config/api";
+import apiClient from "../api/client";
+import { useToast } from "./ToastContext";
 
-const FundsModal = ({ title, api, closeModal, onSuccess, }) => {
-    const [amount, setAmount] = useState("");
-    const [loading, setLoading] = useState(false);
-    const [error, setError] = useState("");
-    const handleSubmit = async () => {
+const FundsModal = ({ title, api, closeModal, onSuccess }) => {
+  const { showToast } = useToast();
+  const [amount, setAmount] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
-        setError("");
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError("");
 
-        if (!amount || Number(amount) <= 0) {
-            setError("Please enter a valid amount.");
-            return;
-        }
+    const parsed = Number(amount);
+    if (!Number.isFinite(parsed) || parsed <= 0 || parsed > 10000000) {
+      setError("Please enter a valid amount between ₹1 and ₹1,00,00,000.");
+      return;
+    }
 
-        try {
-            setLoading(true);
-            const res = await axios.post(`${API_URL}/api/funds/${api}`, { amount: Number(amount), }, { withCredentials: true, });
-            alert(res.data.message);
-            onSuccess();
-            closeModal();
+    try {
+      setLoading(true);
+      const res = await apiClient.post(`/funds/${api}`, { amount: parsed });
+      showToast(res.data?.message || "Wallet updated", "success");
+      onSuccess();
+      closeModal();
+    } catch (err) {
+      setError(err.response?.data?.message || "Something went wrong.");
+    } finally {
+      setLoading(false);
+    }
+  };
 
-        } catch (err) {
-            setError(
-                err.response?.data?.message || "Something went wrong."
-            );
+  return (
+    <div className="modal-overlay" role="dialog" aria-modal="true" aria-label={title}>
+      <form className="fund-modal" onSubmit={handleSubmit}>
+        <h3>{title}</h3>
 
-        } finally {
-            setLoading(false);
-        }
+        <label htmlFor="funds-amount-input" className="visually-hidden">
+          Amount in INR
+        </label>
+        <input
+          id="funds-amount-input"
+          type="number"
+          min="1"
+          max="10000000"
+          step="any"
+          placeholder="Enter Virtual Amount (₹)"
+          value={amount}
+          onChange={(e) => setAmount(e.target.value)}
+          disabled={loading}
+        />
 
-    };
+        {error && <p className="fund-error">{error}</p>}
 
-    return (
-
-        <div className="modal-overlay">
-            <div className="fund-modal">
-                <h3>{title}</h3>
-
-                <input
-                    type="number"
-                    placeholder="Enter Amount"
-                    value={amount}
-                    onChange={(e) => setAmount(e.target.value)}
-                />
-
-                {error && (<p className="fund-error">{error}</p>)}
-
-                <div className="fund-buttons">
-                    <button className="cancel-btn" onClick={closeModal}>Cancel</button>
-                    <button className="submit-btn" disabled={loading} onClick={handleSubmit}>{loading ? "Please Wait..." : title}</button>
-                </div>
-            </div>
+        <div className="fund-buttons">
+          <button type="button" className="cancel-btn" onClick={closeModal} disabled={loading}>
+            Cancel
+          </button>
+          <button type="submit" className="submit-btn" disabled={loading}>
+            {loading ? "Please Wait..." : title}
+          </button>
         </div>
-    );
+      </form>
+    </div>
+  );
 };
 
 export default FundsModal;

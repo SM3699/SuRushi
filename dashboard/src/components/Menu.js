@@ -1,157 +1,144 @@
-import React, { useState, useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import axios from "axios";
-import API_URL from "../config/api";
+import React, { useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import MenuIcon from "@mui/icons-material/Menu";
+import CloseIcon from "@mui/icons-material/Close";
 import { LANDING_URL } from "../config/urls";
+import { logoutUser } from "../api/AuthApi";
+import { clearStoredToken } from "../api/client";
 
-function Menu() {
+const NAV_ITEMS = [
+  { label: "Dashboard", path: "/" },
+  { label: "Orders", path: "/orders" },
+  { label: "Trade Book", path: "/trades" },
+  { label: "Holdings", path: "/holdings" },
+  { label: "Positions", path: "/positions" },
+  { label: "Funds", path: "/funds" },
+  { label: "Tools", path: "/apps" },
+];
+
+function Menu({ user = { username: "", email: "" } }) {
+  const location = useLocation();
   const navigate = useNavigate();
-
-  const [selectedMenu, setSelectedMenu] = useState(0);
   const [profileOpen, setProfileOpen] = useState(false);
-
-  const [user, setUser] = useState({
-    username: "",
-    email: "",
-  });
-
-  useEffect(() => {
-    getUser();
-  }, []);
-
-  const getUser = async () => {
-
-    try {
-      const res = await axios.get(`${API_URL}/api/auth/verify`,{withCredentials: true});
-
-      if (res.data.status) {
-        setUser(res.data.user);
-      }
-
-    } catch (err) {
-      console.log(err);
-    }
-
-  };
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const logout = async () => {
-
     try {
-      await axios.post(`${API_URL}/api/auth/logout`,{},{withCredentials: true});
-      window.location.href = `${LANDING_URL}/login`;
+      await logoutUser();
     } catch (err) {
-      console.log(err);
+      // Proceed to clear local session even if network call fails
+    } finally {
+      clearStoredToken();
+      window.location.href = `${LANDING_URL}/login`;
     }
-
   };
 
-  const menuClass = "menu";
-  const activeMenuClass = "menu selected";
+  const isActive = (path) => {
+    if (path === "/") return location.pathname === "/";
+    return location.pathname.startsWith(path);
+  };
 
   return (
-
     <div className="menu-container">
+      <Link to="/" className="brand-logo-link" aria-label="SuRushi Trade Dashboard Home">
+        <img src="/SuRushiLogo.png" alt="SuRushi Trade" style={{ width: "68px" }} />
+      </Link>
 
-      <img src="SuRushiLogo.png" alt="" style={{ width: "72px" }} />
-
-      <div className="menus">
+      <nav className="menus" aria-label="Main navigation">
         <ul>
-
-          <li>
-            <Link className="text-decoration" to="/" onClick={() => setSelectedMenu(0)}>
-              <p className={selectedMenu === 0 ? activeMenuClass : menuClass}>
-                Dashboard
-              </p>
-            </Link>
-          </li>
-
-          <li>
-            <Link className="text-decoration" to="/orders" onClick={() => setSelectedMenu(1)}>
-              <p className={selectedMenu === 1 ? activeMenuClass : menuClass}>
-                Orders
-              </p>
-            </Link>
-          </li>
-
-          <li>
-            <Link className="text-decoration" to="/trades" onClick={() => setSelectedMenu(2)}>
-              <p className={selectedMenu === 2 ? activeMenuClass : menuClass}>
-                Trade Book
-              </p>
-            </Link>
-          </li>
-
-          <li>
-            <Link className="text-decoration" to="/holdings" onClick={() => setSelectedMenu(3)}
-            >
-              <p className={selectedMenu === 3 ? activeMenuClass : menuClass}>
-                Holdings
-              </p>
-            </Link>
-          </li>
-
-          <li>
-            <Link className="text-decoration" to="/positions" onClick={() => setSelectedMenu(4)}>
-              <p className={selectedMenu === 4 ? activeMenuClass : menuClass}>
-                Positions
-              </p>
-            </Link>
-          </li>
-
-          <li>
-            <Link className="text-decoration" to="/funds" onClick={() => setSelectedMenu(5)}>
-              <p className={selectedMenu === 5 ? activeMenuClass : menuClass}>
-                Funds
-              </p>
-            </Link>
-          </li>
-
-          <li>
-            <Link className="text-decoration" to="/apps" onClick={() => setSelectedMenu(6)}>
-              <p className={selectedMenu === 6 ? activeMenuClass : menuClass}>
-                Apps
-              </p>
-            </Link>
-          </li>
-
+          {NAV_ITEMS.map((item) => (
+            <li key={item.path}>
+              <Link
+                className="text-decoration"
+                to={item.path}
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                <span className={isActive(item.path) ? "menu selected" : "menu"}>
+                  {item.label}
+                </span>
+              </Link>
+            </li>
+          ))}
         </ul>
+      </nav>
 
-      </div>
+      <div className="menu-right-controls">
+        <div className="profile-area">
+          <button
+            type="button"
+            className="profile profile-trigger"
+            aria-expanded={profileOpen}
+            aria-haspopup="menu"
+            onClick={() => setProfileOpen((prev) => !prev)}
+          >
+            <div className="avatar">
+              {user.username ? user.username.charAt(0).toUpperCase() : "U"}
+            </div>
+            <span className="profile-name">{user.username || "Trader"}</span>
+            <span aria-hidden="true" style={{ fontSize: "10px", color: "#666" }}>
+              ▼
+            </span>
+          </button>
 
-      <div className="profile-area">
-
-        <div className="profile" onClick={() => setProfileOpen(!profileOpen)}>
-          <div className="avatar">
-            {user.username ? user.username.charAt(0).toUpperCase() : "U"}
-          </div>
-
-          <span className="profile-name">{user.username}</span>
-          ▼
+          {profileOpen && (
+            <div className="profile-dropdown" role="menu">
+              <h4>{user.username || "Trader"}</h4>
+              <p>{user.email}</p>
+              <hr />
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => {
+                  setProfileOpen(false);
+                  navigate("/funds");
+                }}
+              >
+                Wallet &amp; Reset Account
+              </button>
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => {
+                  setProfileOpen(false);
+                  navigate("/orders");
+                }}
+              >
+                Order &amp; Trade History
+              </button>
+              <button type="button" role="menuitem" className="logout-btn" onClick={logout}>
+                Logout
+              </button>
+            </div>
+          )}
         </div>
 
-        {profileOpen && (
-
-          <div className="profile-dropdown">
-            <h4>{user.username}</h4>
-            <p>{user.email}</p>
-
-            <hr />
-
-            <button>My Profile</button>
-
-            <button>Settings</button>
-
-            <button className="logout-btn" onClick={logout}>Logout</button>
-
-          </div>
-
-        )}
+        <button
+          type="button"
+          className="mobile-nav-toggle"
+          aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={mobileMenuOpen}
+          onClick={() => setMobileMenuOpen((prev) => !prev)}
+        >
+          {mobileMenuOpen ? <CloseIcon /> : <MenuIcon />}
+        </button>
       </div>
 
+      {mobileMenuOpen && (
+        <div className="mobile-nav-drawer" role="navigation" aria-label="Mobile navigation">
+          {NAV_ITEMS.map((item) => (
+            <Link
+              key={item.path}
+              to={item.path}
+              className={`mobile-nav-item ${isActive(item.path) ? "active" : ""}`}
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              {item.label}
+            </Link>
+          ))}
+        </div>
+      )}
     </div>
-
   );
-
 }
 
 export default Menu;

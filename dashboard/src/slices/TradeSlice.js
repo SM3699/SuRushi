@@ -1,40 +1,34 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import axios from "axios";
-import API_URL from "../config/api";
+import apiClient from "../api/client";
 
 export const fetchTrades = createAsyncThunk("trades/fetchTrades", async () => {
-    const res = await axios.get(`${API_URL}/api/trades/allTrades`, { withCredentials: true });
-    return res.data;
-}
-);
+  const res = await apiClient.get("/trades/allTrades");
+  return res.data;
+});
 
 const tradeSlice = createSlice({
-
-    name: "trades",
-    initialState: {
-        trades: [],
-        loading: false,
-    },
-
-    reducers: {},
-
-    extraReducers: (builder) => {
-
-        builder
-
-            .addCase(fetchTrades.pending, (state) => {
-                state.loading = true;
-            })
-
-            .addCase(fetchTrades.fulfilled, (state, action) => {
-                state.loading = false;
-                state.trades = action.payload;
-            })
-
-            .addCase(fetchTrades.rejected, (state) => {
-                state.loading = false;
-            });
-    }
+  name: "trades",
+  initialState: {
+    trades: [],
+    loading: false,
+    error: null,
+  },
+  reducers: {},
+  extraReducers: (builder) => {
+    builder
+      .addCase(fetchTrades.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(fetchTrades.fulfilled, (state, action) => {
+        state.loading = false;
+        state.trades = Array.isArray(action.payload) ? action.payload : [];
+      })
+      .addCase(fetchTrades.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.error?.message || "Failed to load trade book";
+      });
+  },
 });
 
 export default tradeSlice.reducer;
