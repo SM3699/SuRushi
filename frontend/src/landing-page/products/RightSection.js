@@ -1,23 +1,28 @@
-import React from 'react';
+import React from "react";
+import { Link } from "react-router-dom";
 
-function RightSection({ imgUrl, productName, productDescription, learnMore }) {
-    return (
-        <div className='container mt-5 mb-5'>
-            <div className='row mt-5'>
-                <div className='col-5 mt-5' style={{marginTop: "50px"}}>
-                    <h3 className='headingTitle'>{productName}</h3>
-                    <p className='headingTitle mt-4' style={{ lineHeight: 1.7 }}>{productDescription}</p>
-                    <div className='mt-4'>
-                        <a href={learnMore} className='textDecoration mt-4'>Learn more <i class="fa fa-long-arrow-right" aria-hidden="true"></i></a>
-                    </div>
-                </div>
-                <div className='col-1'></div>
-                <div className='col-6 pt-2'>
-                    <img src={imgUrl} alt='RightSection Image' style={{ width: "95%", height: "95%" }} />
-                </div>
-            </div >
-        </div >
-    );
+function RightSection({ imgUrl, productName, productDescription }) {
+  return (
+    <div className="container mt-5 mb-5">
+      <div className="row mt-4 align-items-center gy-4">
+        <div className="col-12 col-md-5">
+          <h3 className="headingTitle">{productName}</h3>
+          <p className="headingTitle mt-3 text-muted" style={{ lineHeight: 1.7 }}>
+            {productDescription}
+          </p>
+          <div className="mt-4">
+            <Link to="/login" className="textDecoration">
+              Open terminal <i className="fa fa-long-arrow-right" aria-hidden="true"></i>
+            </Link>
+          </div>
+        </div>
+        <div className="col-md-1 d-none d-md-block"></div>
+        <div className="col-12 col-md-6 pt-2">
+          <img src={imgUrl} alt={productName} className="img-fluid" style={{ width: "95%" }} />
+        </div>
+      </div>
+    </div>
+  );
 }
 
 export default RightSection;

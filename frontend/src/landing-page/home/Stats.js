@@ -1,33 +1,53 @@
-import React from 'react';
+import React from "react";
+import { Link } from "react-router-dom";
 
 function Stats() {
-    return (
-        <div className='container my-4 p-5'>
-            <div className='row'>
-                <div className='col-6 mt-5'>
-                    <h2 className='headingTitle mb-5'>Trust with confidence</h2>
-                    <h4 className='headingTitle'>Customer-first always</h4>
-                    <p className='text-muted'>That's why 1.6+ crore customers trust Zerodha with ~ ₹6 lakh crores of equity investments, making us India’s largest broker; contributing to 15% of daily retail exchange volumes in India.</p>
+  return (
+    <div className="container my-4 p-4 p-md-5">
+      <div className="row align-items-center gy-4">
+        <div className="col-12 col-md-6">
+          <h2 className="headingTitle mb-4">Built for Realistic Paper Trading</h2>
 
-                    <h4 className='headingTitle'>No spam or gimmicks</h4>
-                    <p className='text-muted'>No gimmicks, spam, "gamification", or annoying push notifications. High quality apps that you use at your pace, the way you like. Our philosophies.</p>
+          <h4 className="headingTitle fs-5">Zero real-money risk</h4>
+          <p className="text-muted">
+            Every account starts with ₹1,00,000 in virtual INR so you can test buy/sell timing, position sizing, and portfolio allocation risk-free.
+          </p>
 
-                    <h4 className='headingTitle'>The Zerodha universe</h4>
-                    <p className='text-muted'>Not just an app, but a whole ecosystem. Our investments in 30+ fintech startups offer you tailored services specific to your needs.</p>
+          <h4 className="headingTitle fs-5">Clean, focused terminal</h4>
+          <p className="text-muted">
+            No gimmicks or clutter. Track delayed NSE quotes, search instruments, inspect price history charts, and place simulated orders smoothly.
+          </p>
 
-                    <h4 className='headingTitle'>Do better with money</h4>
-                    <p className='text-muted'>With initiatives like Nudge and Kill Switch, we don't just facilitate transactions, but actively help you do better with your money.</p>
-                </div>
-                <div className='col-6 mt-5'>
-                    <img src='media/images/ecosystem.png' style={{ width: "95%" }} />
-                    <div className='text-center'>
-                        <a href='' className='mx-5' style={{ textDecoration: "none" }}>Explore our products <i class="fa fa-long-arrow-right" aria-hidden="true"></i></a>
-                        <a href='' style={{ textDecoration: "none" }}>Try kite demo <i class="fa fa-long-arrow-right" aria-hidden="true"></i></a>
-                    </div>
-                </div>
-            </div>
+          <h4 className="headingTitle fs-5">Accurate portfolio accounting</h4>
+          <p className="text-muted">
+            Weighted-average cost basis, real-time unrealised P&amp;L, and per-trade realised P&amp;L are tracked consistently across every fill.
+          </p>
+
+          <h4 className="headingTitle fs-5">Reset &amp; iterate anytime</h4>
+          <p className="text-muted">
+            Top up virtual funds, test withdrawals, or reset your simulated portfolio back to ₹1,00,000 whenever you want a fresh start.
+          </p>
         </div>
-    );
+
+        <div className="col-12 col-md-6 text-center">
+          <img
+            src="media/images/ecosystem.png"
+            alt="SuRushi Paper Trading Ecosystem"
+            className="img-fluid"
+            style={{ width: "95%" }}
+          />
+          <div className="mt-3 d-flex justify-content-center gap-4 flex-wrap">
+            <Link to="/products" className="textDecoration">
+              Explore platform features <i className="fa fa-long-arrow-right" aria-hidden="true"></i>
+            </Link>
+            <Link to="/login" className="textDecoration">
+              Try live demo <i className="fa fa-long-arrow-right" aria-hidden="true"></i>
+            </Link>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 }
 
 export default Stats;

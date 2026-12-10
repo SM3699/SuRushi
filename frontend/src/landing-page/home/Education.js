@@ -1,24 +1,33 @@
-import React from 'react';
+import React from "react";
+import { Link } from "react-router-dom";
 
 function Education() {
-    return (
-        <div className='container my-3 p-5'>
-            <div className='row'>
-                <div className='col-5'>
-                    <img src='media/images/education.svg' alt='education' style={{ width: "90%" }} />
-                </div>
-                <div className='col-1'></div>
-                <div className='col-6'>
-                    <h2 className='headingTitle'>Free and open market education</h2>
-                    <p className='text-muted mt-4'> Varsity, the largest online stock market education book in the world covering everything from the basics to advanced trading.</p>
-                    <a href='' style={{ textDecoration: "none" }}>Varsity <i class="fa fa-long-arrow-right" aria-hidden="true"></i></a>
-
-                    <p className='text-muted mt-5'> TradingQ&A, the most active trading and investment community in India for all your market related queries.</p>
-                    <a href='' style={{ textDecoration: "none" }}>TradingQ&A <i class="fa fa-long-arrow-right" aria-hidden="true"></i></a>
-                </div>
-            </div>
+  return (
+    <div className="container my-3 p-4 p-md-5">
+      <div className="row align-items-center gy-4">
+        <div className="col-12 col-md-5">
+          <img src="media/images/education.svg" alt="Market education" className="img-fluid" style={{ width: "90%" }} />
         </div>
-    );
+        <div className="col-md-1 d-none d-md-block"></div>
+        <div className="col-12 col-md-6">
+          <h2 className="headingTitle">Learn by Practicing</h2>
+          <p className="text-muted mt-3">
+            Understand how weighted-average cost basis, realised vs. unrealised P&amp;L, and margin tracking work in practice without risking capital.
+          </p>
+          <Link to="/products" className="textDecoration">
+            Explore trading tools <i className="fa fa-long-arrow-right" aria-hidden="true"></i>
+          </Link>
+
+          <p className="text-muted mt-4">
+            Have questions about how the paper trading simulator works or how virtual funds are reset?
+          </p>
+          <Link to="/support" className="textDecoration">
+            Visit help portal <i className="fa fa-long-arrow-right" aria-hidden="true"></i>
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
 }
 
 export default Education;

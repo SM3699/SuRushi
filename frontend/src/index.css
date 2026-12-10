@@ -22,13 +22,15 @@ code {
 
 /* HomePage herosection */
 .signUpbtn {
-  width: 20%;
+  min-width: 190px;
+  padding: 0 28px;
   background-color: #387ED1;
   color: #FFFFFF;
   height: 44px;
-  border-Radius: 5px;
+  border-radius: 5px;
   border: none;
   margin: 0 auto;
+  font-weight: 500;
 }
 
 .headingTitle {
@@ -43,8 +45,8 @@ code {
 .footer {
   background-color: #FBFBFB;
   width: auto;
-  margin: 50px;
-  border-top: 1px solid #666666;
+  margin-top: 50px;
+  border-top: 1px solid #e5e7eb;
 }
 
 .black-60 {

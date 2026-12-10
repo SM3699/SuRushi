@@ -1,23 +1,33 @@
-import React from 'react';
-import Hero from './Hero'
-import LeftSection from './LeftSection'
-import RightSection from './RightSection'
-import Universe from './Universe'
-import WantMore from './WantMore';
+import React from "react";
+import Hero from "./Hero";
+import LeftSection from "./LeftSection";
+import RightSection from "./RightSection";
+import Universe from "./Universe";
+import WantMore from "./WantMore";
 
 function ProductPage() {
-    return (
-        <>
-            <Hero />
-            <LeftSection imgUrl='media/images/kite.png' productName='kite' productDescription='Our ultra-fast flagship trading platform with streaming market data, advanced charts, an elegant UI, and more. Enjoy the Kite experience seamlessly on your Android and iOS devices.' tryDemo='' learnMore='' googlePlay='' appStore='' />
-            <RightSection imgUrl='media/images/console.png' productName='Console' productDescription='The central dashboard for your SuRushi account. Gain insights into your trades and investments with in-depth reports and visualisations.' learnMore='' />
-            <LeftSection imgUrl='media/images/products-coin.png' productName='Coin' productDescription='Buy direct mutual funds online, commission-free, delivered directly to your Demat account. Enjoy the investment experience on your Android and iOS devices.' tryDemo='' learnMore='' googlePlay='' appStore='' />
-            <RightSection imgUrl='media/images/kiteconnect.png' productName='Kite Connect API' productDescription='Build powerful trading platforms and experiences with our super simple HTTP/JSON APIs. If you are a startup, build your investment app and showcase it to our clientbase.' learnMore='' />
-            <LeftSection imgUrl='media/images/varsity.png' productName='Varsity mobile' productDescription='An easy to grasp, collection of stock market lessons with in-depth coverage and illustrations. Content is broken down into bite-size cards to help you learn on the go.' tryDemo='' learnMore='' googlePlay='' appStore='' />
-            <WantMore />
-            <Universe />
-        </>
-    );
+  return (
+    <>
+      <Hero />
+      <LeftSection
+        imgUrl="media/images/kite.png"
+        productName="SuRushi Terminal"
+        productDescription="Fast simulated trading terminal with delayed NSE quotes, 5D/1M/3M price charts, searchable NIFTY 50 watchlist, and instant virtual order execution."
+      />
+      <RightSection
+        imgUrl="media/images/console.png"
+        productName="Portfolio &amp; Trade Book"
+        productDescription="Track weighted-average holdings, open positions, allocation charts, order history, and per-trade realised P&L in one unified dashboard."
+      />
+      <LeftSection
+        imgUrl="media/images/products-coin.png"
+        productName="Virtual Wallet &amp; Margin"
+        productDescription="Start with ₹1,00,000 in virtual INR, practice adding or withdrawing simulated funds, and reset your portfolio anytime to test new strategies."
+      />
+      <WantMore />
+      <Universe />
+    </>
+  );
 }
 
 export default ProductPage;

@@ -1,133 +1,134 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { signupUser } from "../../services/AuthService";
+import { DASHBOARD_URL } from "../../config/urls";
 import "./Auth.css";
 
 const Signup = () => {
+  const navigate = useNavigate();
 
-    const navigate = useNavigate();
+  const [formData, setFormData] = useState({
+    username: "",
+    email: "",
+    password: "",
+  });
 
-    const [formData, setFormData] = useState({
-        username: "",
-        email: "",
-        password: "",
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
     });
+  };
 
-    const [loading, setLoading] = useState(false);
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError("");
+    setSuccess("");
 
-    const [error, setError] = useState("");
-    const [success, setSuccess] = useState("");
+    if (formData.username.trim().length < 2) {
+      setError("Username must be at least 2 characters.");
+      return;
+    }
+    if (formData.password.length < 6) {
+      setError("Password must be at least 6 characters.");
+      return;
+    }
 
-    const handleChange = (e) => {
+    try {
+      setLoading(true);
+      const res = await signupUser(formData);
 
-        setFormData({
-            ...formData,
-            [e.target.name]: e.target.value,
-        });
+      if (res.data?.success) {
+        setSuccess(
+          res.data.message || "Paper trading account created with ₹1,00,000 virtual funds!"
+        );
+        const token = res.data?.token;
+        setTimeout(() => {
+          if (token && DASHBOARD_URL) {
+            window.location.href = `${DASHBOARD_URL}/#token=${encodeURIComponent(token)}`;
+          } else {
+            navigate("/login");
+          }
+        }, 1000);
+      } else {
+        setError(res.data?.message || "Signup failed");
+      }
+    } catch (err) {
+      setError(err.response?.data?.message || "Signup failed");
+    } finally {
+      setLoading(false);
+    }
+  };
 
-    };
+  return (
+    <div className="auth-container">
+      <div className="auth-card">
+        <h2>Create Account</h2>
+        <p>Start simulated paper trading with ₹1,00,000 virtual cash</p>
 
-    // const handleSubmit = async (e) => {
-    //     e.preventDefault();
-    //     setError("");
-    //     setSuccess("");
+        {success && <div className="success-message">{success}</div>}
+        {error && <div className="error-message">{error}</div>}
 
-    //     try {
-    //         setLoading(true);
+        <form onSubmit={handleSubmit}>
+          <label className="auth-label" htmlFor="signup-username">
+            Full Name / Username
+          </label>
+          <input
+            id="signup-username"
+            type="text"
+            placeholder="e.g. Suraj Mane"
+            name="username"
+            value={formData.username}
+            onChange={handleChange}
+            disabled={loading}
+            required
+          />
 
-    //         const res = await signupUser(formData);
-    //         if (res.data.success) {
-    //             alert("Account Created Successfully");
-    //             navigate("/login");
-    //         } else {
-    //             setError(res.data.message);
-    //         }
+          <label className="auth-label" htmlFor="signup-email">
+            Email Address
+          </label>
+          <input
+            id="signup-email"
+            type="email"
+            placeholder="you@example.com"
+            name="email"
+            value={formData.email}
+            onChange={handleChange}
+            disabled={loading}
+            required
+          />
 
-    //     } catch (err) {
-    //         setError(err.response?.data?.message || "Signup Failed");
-    //     }
-    //     setLoading(false);
-    // };
+          <label className="auth-label" htmlFor="signup-password">
+            Password (min. 6 characters)
+          </label>
+          <input
+            id="signup-password"
+            type="password"
+            placeholder="Create password"
+            name="password"
+            value={formData.password}
+            onChange={handleChange}
+            disabled={loading}
+            minLength={6}
+            required
+          />
 
+          <button type="submit" disabled={loading}>
+            {loading ? "Creating..." : "Create Account"}
+          </button>
+        </form>
 
-    const handleSubmit = async (e) => {
-        e.preventDefault();
-
-        setError("");
-        setSuccess("");
-
-        try {
-            setLoading(true);
-            const res = await signupUser(formData);
-
-            if (res.data.success) {
-                setSuccess(res.data.message || "Account Created Successfully!");
-                setTimeout(() => {
-                    navigate("/login");
-                }, 1500);
-            } else {
-                setError(res.data.message);
-                setTimeout(() => {
-                    setError("");
-                }, 5000);
-            }
-        } catch (err) {
-            setError(err.response?.data?.message || "Signup Failed");
-            setTimeout(() => {
-                setError("");
-            }, 5000);
-        }
-
-        setLoading(false);
-    };
-
-    return (
-        <div className="auth-container">
-            <div className="auth-card">
-                <h2>Create Account</h2>
-                <p>Open your trading account</p>
-
-                {success && (<div className="success-message">{success}</div>)}
-                {error && (<div className="error-message">{error} </div>)}
-
-                <form onSubmit={handleSubmit}>
-
-                    <input type="text" placeholder="Username" name="username"
-                        value={formData.username}
-                        onChange={handleChange}
-                        required
-                    />
-
-                    <input type="email" placeholder="Email"
-                        name="email"
-                        value={formData.email}
-                        onChange={handleChange}
-                        required
-                    />
-
-                    <input type="password" placeholder="Password"
-                        name="password"
-                        value={formData.password}
-                        onChange={handleChange}
-                        required
-                    />
-
-                    <button type="submit" disabled={loading} >
-                        {loading ? "Creating..." : "Create Account"}
-                    </button>
-                </form>
-
-                <p>
-                    Already have an account?
-                    <Link to="/login"> Login </Link>
-                </p>
-
-            </div>
-
+        <div className="auth-footer">
+          <span>Already have an account?</span>
+          <Link to="/login">Login</Link>
         </div>
-
-    );
-
+      </div>
+    </div>
+  );
 };
 
 export default Signup;

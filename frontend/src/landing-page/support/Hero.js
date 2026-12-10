@@ -1,33 +1,28 @@
-import React from 'react';
+import React from "react";
+import { Link } from "react-router-dom";
 
 function Hero() {
-    return (
-        <div style={{ height: "190px", backgroundColor: "#F6F6F6" }}>
-            <div className='container'>
-                <div className="row align-items-center mb-1">
-                    <div className="col-8">
-                        <h2 className="headingTitle mt-4 mb-4">Support Portal</h2>
-                    </div>
+  return (
+    <div className="py-4" style={{ backgroundColor: "#F6F6F6" }}>
+      <div className="container">
+        <div className="row align-items-center mb-2">
+          <div className="col-8">
+            <h2 className="headingTitle mt-3 mb-3">Help &amp; Simulation Guide</h2>
+          </div>
 
-                    <div className="col-4 text-end mt-4 mb-4">
-                        <button className="btn btn-primary px-4 py-2">My tickets</button>
-                    </div>
-                </div>
-
-                <div className="row mb-1">
-                    <div className="col-12">
-                        <div className="input-group">
-                            <span className="input-group-text bg-white border-end-0">
-                                <i class="fa fa-search" aria-hidden="true"></i>
-                            </span>
-                            <input type="text" className="form-control border-start-0" placeholder="Eg: How do I open my account, How do I activate F&O..." />
-                        </div>
-                    </div>
-                </div>
-            </div>
-
+          <div className="col-4 text-end mt-3 mb-3">
+            <Link to="/login" className="btn btn-primary px-4 py-2">
+              Open Terminal
+            </Link>
+          </div>
         </div>
-    );
+
+        <p className="text-muted mb-2">
+          Quick answers on how virtual capital, market quotes, portfolio accounting, and account resets work inside SuRushi Trade.
+        </p>
+      </div>
+    </div>
+  );
 }
 
 export default Hero;
